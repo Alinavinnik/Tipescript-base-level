@@ -1,1 +1,69 @@
 import "./style.css";
+//Завдання 1
+const name: string = "Alice";
+const age: number = 30;
+const isOnline: boolean = true;
+
+console.log(`Name: ${name}`);
+console.log(`Age: ${age}`);
+console.log(`Online: ${isOnline}`);
+//Завдання 2
+interface Product {
+  readonly id: number;
+  title: string;
+  description?: string;
+}
+
+const product: Product = {
+  id: 1,
+  title: "Tablet",
+  description: "Compact and fast",
+};
+
+console.log(`Product: ${JSON.stringify(product)}`);
+
+//Завдання 3
+
+const usernames: string[] = ["alice", "bob", "charlie"];
+
+const ratings: number[] = [4.5, 3.8, 5];
+interface Product1 {
+  id: number;
+  title: string;
+}
+
+const products: Product1[] = [
+  { id: 1, title: "Phone" },
+  { id: 2, title: "Laptop" },
+];
+
+console.log(`Usernames: ${JSON.stringify(usernames)}`);
+console.log(`Ratings: ${JSON.stringify(ratings)}`);
+console.log(`Products: ${JSON.stringify(products)}`);
+
+//Завдання 4
+function printUserInfo(name: string, age: number, email?: string): void {
+  console.log("Name:", name);
+  console.log("Age:", age);
+  if (email) {
+    console.log("Email:", email);
+  }
+}
+
+printUserInfo("Alice", 30);
+printUserInfo("Bob", 25, "bob@mail.com");
+
+//Завдання 5
+type Status = "loading" | "success" | "error";
+
+function logStatus(status: Status): void {
+  if (status === "loading") {
+    console.log("Loading...");
+  } else if (status === "success") {
+    console.log("Success!");
+  } else if (status === "error") {
+    console.log("Something went wrong");
+  }
+}
+
+logStatus("loading");
