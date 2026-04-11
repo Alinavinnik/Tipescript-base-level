@@ -67,3 +67,43 @@ function logStatus(status: Status): void {
 }
 
 logStatus("loading");
+
+//Завдання 6
+function getFirstElement<T>(arr: T[]): T {
+  return arr[0];
+}
+
+getFirstElement<number>([1, 2, 3]); // 1
+getFirstElement<string>(["a", "b", "c"]); // "a"
+getFirstElement<boolean>([true, false, true]); // true
+
+//Завдання 7
+function getMessage(): Promise<string> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Hello from TS");
+    }, 1000);
+  });
+}
+
+getMessage().then((result) => console.log(result));
+
+//Завдання 8
+import axios from "axios";
+
+interface Post {
+  id: number;
+  title: string;
+  body: string;
+}
+
+async function fetchPosts(): Promise<Post[]> {
+  const response = await axios.get<Post[]>(
+    "https://jsonplaceholder.typicode.com/posts",
+  );
+  return response.data;
+}
+
+fetchPosts().then((posts): void => {
+  console.log(posts[0].title);
+});
